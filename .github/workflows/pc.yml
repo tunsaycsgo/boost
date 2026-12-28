@@ -1,0 +1,15 @@
+name: PC
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          Expand-Archive TBoost-PC-v2.zip pc
+          cd pc
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /win32icon:logo.ico /out:TBoost.exe TBoost.cs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TBoost
+          path: pc/TBoost.exe
